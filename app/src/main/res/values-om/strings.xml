@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Filannoo Smart Itoophiyaa</string>
+    <string name="app_tagline">Sagalee Dijitaalaa Nageesbaa</string>
+
+    <!-- Auth -->
+    <string name="login">Seeni</string>
+    <string name="logout">Ba\'i</string>
+    <string name="register">Galmeessi</string>
+    <string name="full_name">Maqaa Guutuu</string>
+    <string name="national_id">Eenyummaa Biyoolessaa</string>
+    <string name="phone_number">Lakkoofsa Bilbilaa</string>
+    <string name="email">Iimeelii</string>
+    <string name="password">Jecha Icchitii</string>
+    <string name="confirm_password">Jecha Icchitii Mirkaneessi</string>
+    <string name="select_region">Naannoo Filadhu</string>
+    <string name="already_have_account">Kallattii qabda? Seeni</string>
+    <string name="dont_have_account">Kallattii hin qabduu? Galmeessi</string>
+    <string name="forgot_password">Jecha icchitii irraanfattee?</string>
+
+    <!-- Home -->
+    <string name="welcome">Baga Nagaan Dhuftan</string>
+    <string name="home">Mana</string>
+    <string name="candidates">Kadhattoota</string>
+    <string name="parties">Paartilee Siyaasaa</string>
+    <string name="vote_now">Amma Sagalee Kenni</string>
+    <string name="results">Bu\'aalee</string>
+    <string name="profile">Eenyummeessaa Koofi</string>
+    <string name="dashboard">Daashboordii</string>
+    <string name="approvals">Mirkaneessa Filattootaa</string>
+
+    <!-- Voting -->
+    <string name="active_elections">Filannoo Hojirra Jiru</string>
+    <string name="election_schedule">Sagantaa Filannoo</string>
+    <string name="announcements">Beeksisa</string>
+    <string name="cast_vote">Sagalee kee kenni</string>
+    <string name="confirm_vote">Sagalee kee mirkaneessi</string>
+    <string name="vote_cast_success">Sagaleen kee milkiin kennameera!</string>
+    <string name="already_voted">Filannoo kana irratti sagalee kenniteetta.</string>
+    <string name="select_candidate">Kadhataa Filadhu</string>
+
+    <!-- Status -->
+    <string name="status_pending">Eeggachaa Jira</string>
+    <string name="status_approved">Mirkanaa\'eera</string>
+    <string name="status_rejected">Kufaa Ta\'eera</string>
+    <string name="approve">Mirkaneessi</string>
+    <string name="reject">Kufi</string>
+
+    <!-- Admin -->
+    <string name="add_candidate">Kadhataa Dabali</string>
+    <string name="add_party">Paartii Dabali</string>
+    <string name="create_election">Filannoo Uumi</string>
+    <string name="manage_voters">Filattoota Bulchi</string>
+    <string name="generate_report">Gabaasa Uumi</string>
+    <string name="publish_results">Bu\'aa Maxxansi</string>
+
+    <!-- Regions -->
+    <string-array name="ethiopian_regions">
+        <item>Finfinnee</item>
+        <item>Oromiyaa</item>
+        <item>Amaara</item>
+        <item>Tigraayi</item>
+        <item>Sidaamaa</item>
+        <item>Afaar</item>
+        <item>Somaalee</item>
+        <item>Benishaangul Gumuz</item>
+        <item>Gambellaa</item>
+        <item>Hararii</item>
+    </string-array>
+
+    <!-- General -->
+    <string name="loading">Fe\'amaa jira…</string>
+    <string name="error_generic">Dogoggorri uumameera. Maaloo irra deebi\'ii yaali.</string>
+    <string name="retry">Irra Deebi\'i</string>
+    <string name="cancel">Haqi</string>
+    <string name="save">Olkaa\'i</string>
+    <string name="delete">Haqi</string>
+    <string name="edit">Gulaali</string>
+    <string name="upload_photo">Suuraa Olkaa\'i</string>
+    <string name="no_data">Odeeffannoon hin jiru</string>
+    <string name="total_votes">Sagalee Waliigalaa</string>
+    <string name="vote_percentage">Sagalee Dhibbeentaan</string>
+</resources>

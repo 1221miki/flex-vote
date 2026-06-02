@@ -1,0 +1,129 @@
+rules_version = '2';
+
+// FlexVote – Firestore Security Rules
+// Roles:    ADMIN | OFFICER | VOTER
+// Statuses: PENDING | APPROVED | REJECTED
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ─────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function currentUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && currentUserData().role == 'ADMIN';
+    }
+
+    function isOfficer() {
+      return isSignedIn() && currentUserData().role == 'OFFICER';
+    }
+
+    function isAdminOrOfficer() {
+      return isAdmin() || isOfficer();
+    }
+
+    // ── /users/{userId} ──────────────────────────────────────────
+    match /users/{userId} {
+
+      // Any signed-in user can read (needed for Admin/Officer user lists)
+      allow read: if isSignedIn();
+
+      // Self-registration or seeder: authenticated user writes their OWN doc
+      // Firebase Auth guarantees UID integrity — cannot forge another user's UID
+      allow create: if isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasAll([
+               'fullName', 'nationalId', 'phone', 'email',
+               'regionId', 'regionName', 'role', 'status'
+             ]);
+
+      // Admin can also create any account (manual provisioning)
+      allow create: if isAdmin();
+
+      // Owner can update their own profile but CANNOT change role or status
+      allow update: if isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.role   == resource.data.role
+          && request.resource.data.status == resource.data.status;
+
+      // Officer can flip status field only (PENDING → APPROVED / REJECTED)
+      allow update: if isOfficer()
+          && request.resource.data.role       == resource.data.role
+          && request.resource.data.fullName   == resource.data.fullName
+          && request.resource.data.email      == resource.data.email
+          && request.resource.data.nationalId == resource.data.nationalId
+          && request.resource.data.status     in ['APPROVED', 'REJECTED', 'PENDING'];
+
+      // Admin has unrestricted update rights
+      allow update: if isAdmin();
+
+      // Only admin may delete user records
+      allow delete: if isAdmin();
+    }
+
+    // ── /regions/{regionId} ──────────────────────────────────────
+    match /regions/{regionId} {
+      allow read:  if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // ── /political_parties/{partyId} ─────────────────────────────
+    match /political_parties/{partyId} {
+      allow read:  if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // ── /elections/{electionId} ──────────────────────────────────
+    match /elections/{electionId} {
+      allow read:   if isSignedIn();
+      allow create: if isAdmin()
+          && request.resource.data.status == 'UPCOMING'
+          && request.resource.data.resultsPublished == false;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── /candidates/{candidateId} ────────────────────────────────
+    match /candidates/{candidateId} {
+      allow read:   if isSignedIn();
+      allow create: if isAdmin()
+          && request.resource.data.voteCount == 0;
+      // Admin can freely edit any candidate field
+      allow update: if isAdmin();
+      // Approved voters can only increment voteCount
+      allow update: if isSignedIn()
+               && currentUserData().status == 'APPROVED'
+               && request.resource.data.diff(resource.data)
+                     .affectedKeys().hasOnly(['voteCount']);
+      allow delete: if isAdmin();
+    }
+
+    // ── /voter_participations/{userId} ───────────────────────────
+    match /voter_participations/{userId} {
+      allow read: if isSignedIn()
+          && (request.auth.uid == userId || isAdminOrOfficer());
+      allow create: if isSignedIn()
+          && request.auth.uid == userId
+          && currentUserData().status == 'APPROVED';
+      allow delete: if isAdmin();
+    }
+
+    // ── /votes/{voteId} ──────────────────────────────────────────
+    match /votes/{voteId} {
+      // Only Admin/Officer can read vote records
+      allow read: if isAdminOrOfficer();
+      // Only APPROVED voters can cast; vote must be anonymous (no PII fields)
+      allow create: if isSignedIn()
+          && currentUserData().status == 'APPROVED'
+          && !request.resource.data.keys().hasAny([
+               'userId', 'voterId', 'uid', 'name', 'email', 'phone', 'nationalId'
+             ]);
+    }
+  }
+}

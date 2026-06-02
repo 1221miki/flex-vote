@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!-- Splash Screen -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.asamen.felexvote.ui.fragment.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splashFragment_to_languageSelectionFragment"
+            app:destination="@id/languageSelectionFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Language Selection Screen -->
+    <fragment
+        android:id="@+id/languageSelectionFragment"
+        android:name="com.asamen.felexvote.ui.fragment.LanguageSelectionFragment"
+        android:label="Language Selection"
+        tools:layout="@layout/fragment_language_selection">
+        <action
+            android:id="@+id/action_languageSelectionFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <!-- Login Screen -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.asamen.felexvote.ui.fragment.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Register Screen -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.asamen.felexvote.ui.fragment.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Home Dashboard (Routes/Displays based on Role) -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.asamen.felexvote.ui.fragment.HomeFragment"
+        android:label="Flex Vote"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_candidateListFragment"
+            app:destination="@id/candidateListFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_partyListFragment"
+            app:destination="@id/partyListFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_votingFragment"
+            app:destination="@id/votingFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_resultsFragment"
+            app:destination="@id/resultsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_adminDashboardFragment"
+            app:destination="@id/adminDashboardFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_officerApprovalsFragment"
+            app:destination="@id/officerApprovalsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_homeFragment_to_electionNewsFragment"
+            app:destination="@id/electionNewsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_pollingLocationFragment"
+            app:destination="@id/pollingLocationFragment" />
+    </fragment>
+
+    <!-- Candidate List Screen -->
+    <fragment
+        android:id="@+id/candidateListFragment"
+        android:name="com.asamen.felexvote.ui.fragment.CandidateListFragment"
+        android:label="Candidates"
+        tools:layout="@layout/fragment_candidate_list">
+        <action
+            android:id="@+id/action_candidateListFragment_to_candidateProfileFragment"
+            app:destination="@id/candidateProfileFragment" />
+    </fragment>
+
+    <!-- Political Party List Screen -->
+    <fragment
+        android:id="@+id/partyListFragment"
+        android:name="com.asamen.felexvote.ui.fragment.PartyListFragment"
+        android:label="Political Parties"
+        tools:layout="@layout/fragment_party_list" />
+
+    <!-- Secure Voting Screen -->
+    <fragment
+        android:id="@+id/votingFragment"
+        android:name="com.asamen.felexvote.ui.fragment.VotingFragment"
+        android:label="Cast Vote"
+        tools:layout="@layout/fragment_voting">
+        <action
+            android:id="@+id/action_votingFragment_to_voteConfirmationFragment"
+            app:destination="@id/voteConfirmationFragment" />
+    </fragment>
+
+    <!-- Vote Confirmation Screen -->
+    <fragment
+        android:id="@+id/voteConfirmationFragment"
+        android:name="com.asamen.felexvote.ui.fragment.VoteConfirmationFragment"
+        android:label="Confirm Vote"
+        tools:layout="@layout/fragment_vote_confirmation">
+        <action
+            android:id="@+id/action_voteConfirmationFragment_to_voteSuccessFragment"
+            app:destination="@id/voteSuccessFragment"
+            app:popUpTo="@id/votingFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Vote Success Screen -->
+    <fragment
+        android:id="@+id/voteSuccessFragment"
+        android:name="com.asamen.felexvote.ui.fragment.VoteSuccessFragment"
+        android:label="Vote Submitted"
+        tools:layout="@layout/fragment_vote_success">
+        <action
+            android:id="@+id/action_voteSuccessFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Live Results Screen -->
+    <fragment
+        android:id="@+id/resultsFragment"
+        android:name="com.asamen.felexvote.ui.fragment.ResultsFragment"
+        android:label="Election Results"
+        tools:layout="@layout/fragment_results" />
+
+    <!-- User Profile Screen -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.asamen.felexvote.ui.fragment.ProfileFragment"
+        android:label="My Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Admin Operations Dashboard -->
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.asamen.felexvote.ui.fragment.AdminDashboardFragment"
+        android:label="Admin Dashboard"
+        tools:layout="@layout/fragment_admin_dashboard" />
+
+    <!-- Election Officer Approvals Screen -->
+    <fragment
+        android:id="@+id/officerApprovalsFragment"
+        android:name="com.asamen.felexvote.ui.fragment.OfficerApprovalsFragment"
+        android:label="Voter Approvals"
+        tools:layout="@layout/fragment_officer_approvals" />
+
+    <!-- Election News Screen -->
+    <fragment
+        android:id="@+id/electionNewsFragment"
+        android:name="com.asamen.felexvote.ui.fragment.ElectionNewsFragment"
+        android:label="Election Information"
+        tools:layout="@layout/fragment_election_news" />
+
+    <!-- Polling Locations Screen -->
+    <fragment
+        android:id="@+id/pollingLocationFragment"
+        android:name="com.asamen.felexvote.ui.fragment.PollingLocationFragment"
+        android:label="Polling Locations"
+        tools:layout="@layout/fragment_polling_locations" />
+
+    <!-- Candidate Profile Screen -->
+    <fragment
+        android:id="@+id/candidateProfileFragment"
+        android:name="com.asamen.felexvote.ui.fragment.CandidateProfileFragment"
+        android:label="Candidate Profile"
+        tools:layout="@layout/fragment_candidate_profile" />
+
+</navigation>
